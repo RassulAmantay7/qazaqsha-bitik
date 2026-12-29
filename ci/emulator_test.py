@@ -47,6 +47,8 @@ for _ in range(20):
 print(r, adb("shell", "ime", "set", f"{PKG}/.BitikKeyboard"))
 adb("shell", "settings", "put", "secure", "show_ime_with_hard_keyboard", "1")
 adb("logcat", "-c")
+adb("shell", "settings", "put", "global", "hide_error_dialogs", "1")
+time.sleep(15)  # жүйенің өзі толық іске қосылсын
 print(adb("shell", "am", "start", "-W", "-n", f"{PKG}/.MainActivity"))
 time.sleep(3)
 shot("1-app")
