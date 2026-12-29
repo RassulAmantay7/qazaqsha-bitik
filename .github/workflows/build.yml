@@ -1,6 +1,6 @@
 name: APK жинау
 on:
-  push:
+  push: { branches-ignore: [emulator-test] }
   workflow_dispatch:
 permissions:
   contents: write
