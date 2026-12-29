@@ -38,7 +38,13 @@ def tap(x, y):
     time.sleep(0.35)
 
 print(adb("install", "-r", "app/build/outputs/apk/debug/app-debug.apk"))
-print(adb("shell", "ime", "enable", f"{PKG}/.BitikKeyboard"), adb("shell", "ime", "set", f"{PKG}/.BitikKeyboard"))
+for _ in range(20):
+    # Жүйе жаңа пернетақтаны орнатқаннан кейін бірден көрмеуі мүмкін
+    r = adb("shell", "ime", "enable", f"{PKG}/.BitikKeyboard")
+    if "Unknown" not in r:
+        break
+    time.sleep(1)
+print(r, adb("shell", "ime", "set", f"{PKG}/.BitikKeyboard"))
 adb("shell", "settings", "put", "secure", "show_ime_with_hard_keyboard", "1")
 adb("logcat", "-c")
 print(adb("shell", "am", "start", "-W", "-n", f"{PKG}/.MainActivity"))
@@ -51,9 +57,12 @@ im = shot("2-keyboard")
 W, H = im.size
 density = int(re.findall(r"\d+", adb("shell", "wm", "density"))[-1]) / 160
 board = (0x7F, 0xD0, 0xE6)
-ys = [y for y in range(H // 3, H) if sum(abs(a - b) for a, b in zip(im.getpixel((2, y)), board)) < 12]
-print("size", W, H, "density", density, "board", ys[:1], ys[-1:])
-top = ys[0] + 6 * density
+def top_of(im):
+    ys = [y for y in range(H // 3, H) if sum(abs(a - b) for a, b in zip(im.getpixel((2, y)), board)) < 12]
+    print("size", W, H, "density", density, "board", ys[:1], ys[-1:])
+    return ys[0] + 6 * density
+
+top = top_of(im)
 ROWS = ["әіңғүұқөһъ", "йцукенгшщзх", "фывапролджэ", "ячсмитьбюё"]
 
 def key(c):
@@ -89,7 +98,7 @@ pad = 3 * density
 tap(pad + 0.75 / 12.2 * (W - 2 * pad), top + 4.5 * 48 * density)
 time.sleep(1)
 im = shot("4-runes")
-tap(pad + 1.5 / 8 * (W - 2 * pad), top + 24 * density)
+tap(pad + 1.5 / 8 * (W - 2 * pad), top_of(im) + 24 * density)
 expect("rune key", "𐰽𐰆𐰣𐰑𐰀:𐰾𐰢𐰀𐰁")
 adb("shell", "input", "keyevent", "4")
 time.sleep(1)
