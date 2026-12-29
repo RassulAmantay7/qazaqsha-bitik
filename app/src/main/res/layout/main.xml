@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:fitsSystemWindows="true">
+    <LinearLayout android:orientation="vertical" android:padding="20dp"
+        android:layout_width="match_parent" android:layout_height="wrap_content">
+        <TextView android:text="@string/intro" android:textColor="@color/ink" android:textSize="18sp"
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="0dp" />
+        <Button android:id="@+id/enable" android:text="@string/enable" android:textAllCaps="false" android:textSize="16sp"
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="52dp" />
+        <Button android:id="@+id/choose" android:text="@string/choose" android:textAllCaps="false" android:textSize="16sp"
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="52dp" />
+        <TextView android:text="@string/try_here" android:textColor="@color/ink" android:textSize="16sp"
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" />
+        <EditText android:id="@+id/sample" android:hint="@string/app_name" android:inputType="textMultiLine" android:textSize="26sp"
+            android:minLines="2" android:gravity="top|start" android:importantForAutofill="no"
+            android:layout_width="match_parent" android:layout_height="wrap_content" />
+        <Button android:id="@+id/converter" android:text="@string/converter" android:textAllCaps="false" android:textSize="16sp"
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="52dp" />
+        <TextView android:text="@string/settings" android:textColor="@color/ink" android:textSize="20sp"
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" />
+        <CheckBox android:id="@+id/separator" android:text="@string/set_separator" android:textSize="16sp"
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" />
+        <CheckBox android:id="@+id/old" android:text="@string/set_old" android:textSize="16sp"
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" />
+        <CheckBox android:id="@+id/yenisei_e" android:text="@string/set_yenisei_e" android:textSize="16sp"
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" />
+        <CheckBox android:id="@+id/zh_as_ch" android:text="@string/set_zh" android:textSize="16sp"
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" />
+        <TextView android:text="@string/privacy" android:textColor="@color/ink" android:textSize="14sp"
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" />
+    </LinearLayout>
+</ScrollView>

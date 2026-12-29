@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Қазақша бітік</string>
+    <string name="subtype">Қазақша, бітік жазуы</string>
+    <string name="intro">Қазақша кириллмен теріңіз, пернетақта сөзді бірден бітікке айналдырады.</string>
+    <string name="enable">1. Пернетақтаны қосу</string>
+    <string name="choose">2. Пернетақтаны таңдау</string>
+    <string name="try_here">3. Осы жерде байқап көріңіз</string>
+    <string name="converter">Мәтін түрлендіргіш</string>
+    <string name="settings">Жазу тәртібі</string>
+    <string name="set_separator">Сөздерді «:» белгісімен бөлу</string>
+    <string name="set_old">Көне үлгіге жақын: сөз ішіндегі а/ә/е түседі</string>
+    <string name="set_yenisei_e">Е дыбысын Енисей 𐰅 таңбасымен жазу</string>
+    <string name="set_zh">Ж дыбысын 𐰲 таңбасымен жазу</string>
+    <string name="privacy">Қолданба интернетке шықпайды, терген мәтініңізді ешқайда жібермейді.</string>
+    <string name="runes">Бітік таңбалары</string>
+    <string name="cyrillic">Кирилл әріптері</string>
+    <string name="symbols">Сандар мен белгілер</string>
+    <string name="next_keyboard">Басқа пернетақта</string>
+    <string name="space">бос орын</string>
+    <string name="enter">Енгізу</string>
+    <string name="delete">Өшіру</string>
+</resources>

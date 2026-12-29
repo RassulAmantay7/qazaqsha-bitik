@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="page">#0A2028</color>
+    <color name="ink">#E6F6FA</color>
+    <color name="board">#0D4A5C</color>
+    <color name="key">#14323D</color>
+    <color name="key_action">#0A2028</color>
+    <color name="key_pressed">#A3200D</color>
+    <color name="key_text">#E6F6FA</color>
+</resources>
